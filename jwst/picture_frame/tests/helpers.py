@@ -1,6 +1,7 @@
 import numpy as np
 from stdatamodels.jwst import datamodels
 
+from jwst.lib.tests.helpers import set_reference_metadata
 from jwst.picture_frame import picture_frame as pf
 
 __all__ = ["picture_frame_model"]
@@ -21,11 +22,6 @@ def picture_frame_model():
         pf.CENTER_REGION[0] : pf.CENTER_REGION[1], pf.CENTER_REGION[0] : pf.CENTER_REGION[1]
     ] = 1.1
 
-    # add required metadata
-    pctfrm.meta.description = "test"
-    pctfrm.meta.reftype = "test"
-    pctfrm.meta.author = "test"
-    pctfrm.meta.pedigree = "test"
-    pctfrm.meta.useafter = "test"
+    set_reference_metadata(pctfrm, instrument="NIRSPEC", reftype="PICTUREFRAME")
 
     return pctfrm

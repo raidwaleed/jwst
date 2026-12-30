@@ -7,7 +7,7 @@ from numpy.testing import assert_array_equal
 from stdatamodels.jwst.datamodels import GainModel, RampModel, ReadnoiseModel, dqflags
 
 from jwst.jump import JumpStep
-from jwst.lib.tests.helpers import make_sub64p_multistripe_model
+from jwst.lib.tests.helpers import make_sub64p_multistripe_model, set_reference_metadata
 from jwst.refpix.refpix_step import RefPixStep
 
 MAXIMUM_CORES = ["2", "none", "quarter", "half", "all"]
@@ -32,7 +32,7 @@ def generate_miri_reffiles(tmp_path_factory):
         ysize = ysize
         gain = np.ones(shape=(ysize, xsize), dtype=np.float64) * ingain
         gain_model = GainModel(data=gain)
-        gain_model.meta.instrument.name = "MIRI"
+        set_reference_metadata(gain_model, instrument="MIRI", reftype="GAIN")
         gain_model.meta.subarray.name = "FULL"
         gain_model.meta.subarray.xstart = 1
         gain_model.meta.subarray.ystart = 1
@@ -44,7 +44,7 @@ def generate_miri_reffiles(tmp_path_factory):
         inreadnoise = 5
         rnoise = np.ones(shape=(ysize, xsize), dtype=np.float64) * inreadnoise
         readnoise_model = ReadnoiseModel(data=rnoise)
-        readnoise_model.meta.instrument.name = "MIRI"
+        set_reference_metadata(readnoise_model, instrument="MIRI", reftype="READNOISE")
         readnoise_model.meta.subarray.xstart = 1
         readnoise_model.meta.subarray.ystart = 1
         readnoise_model.meta.subarray.xsize = xsize
@@ -70,7 +70,7 @@ def generate_nircam_reffiles(tmp_path_factory):
         ysize = ysize
         gain = np.ones(shape=(ysize, xsize), dtype=np.float64) * ingain
         gain_model = GainModel(data=gain)
-        gain_model.meta.instrument.name = "NIRCAM"
+        set_reference_metadata(gain_model, instrument="NIRCAM", reftype="GAIN")
         gain_model.meta.subarray.name = "FULL"
         gain_model.meta.subarray.xstart = 1
         gain_model.meta.subarray.ystart = 1
@@ -82,7 +82,7 @@ def generate_nircam_reffiles(tmp_path_factory):
         inreadnoise = 5
         rnoise = np.ones(shape=(ysize, xsize), dtype=np.float64) * inreadnoise
         readnoise_model = ReadnoiseModel(data=rnoise)
-        readnoise_model.meta.instrument.name = "NIRCAM"
+        set_reference_metadata(readnoise_model, instrument="NIRCAM", reftype="READNOISE")
         readnoise_model.meta.subarray.xstart = 1
         readnoise_model.meta.subarray.ystart = 1
         readnoise_model.meta.subarray.xsize = xsize

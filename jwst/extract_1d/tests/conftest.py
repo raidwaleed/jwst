@@ -5,6 +5,7 @@ from astropy.io import fits
 from astropy.table import Table
 
 from jwst.extract_1d.tests import helpers
+from jwst.lib.tests.helpers import set_reference_metadata
 from jwst.tests import spec_cal_mock_wcs_helpers
 
 
@@ -332,6 +333,7 @@ def miri_lrs_apcorr():
     hdul = fits.HDUList([fits.PrimaryHDU(), table])
 
     apcorr_model = dm.MirLrsApcorrModel(hdul)
+    set_reference_metadata(apcorr_model, instrument="MIRI", reftype="APCORR")
     yield apcorr_model
     apcorr_model.close()
 
@@ -381,6 +383,7 @@ def nirspec_fs_apcorr():
     hdul = fits.HDUList([fits.PrimaryHDU(), table])
 
     apcorr_model = dm.NrsFsApcorrModel(hdul)
+    set_reference_metadata(apcorr_model, instrument="NIRSPEC", reftype="APCORR")
     yield apcorr_model
     apcorr_model.close()
 
@@ -411,6 +414,7 @@ def psf_reference():
         The mock model.
     """
     psf_model = dm.SpecPsfModel()
+    set_reference_metadata(psf_model, instrument="ANY", reftype="PSF")
     psf_model.apertures.append({})
     psf_model.apertures[0].data = np.ones((50, 50), dtype=float)
     psf_model.apertures[0].wave = np.linspace(0, 10, 50)
@@ -447,6 +451,7 @@ def psf_reference_with_source():
         The mock model.
     """
     psf_model = dm.SpecPsfModel()
+    set_reference_metadata(psf_model, instrument="ANY", reftype="PSF")
     psf_model.apertures.append({})
     psf_model.apertures[0].data = np.full((50, 50), 1e-6)
     psf_model.apertures[0].data[:, 24:27] += 1.0

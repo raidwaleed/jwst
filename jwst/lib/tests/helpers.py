@@ -2,6 +2,7 @@ import numpy as np
 from stdatamodels.jwst import datamodels
 
 __all__ = [
+    "set_reference_metadata",
     "make_rawramp",
     "int_times_table",
     "make_superstripe_model",
@@ -9,6 +10,27 @@ __all__ = [
     "make_superstripe_mask_model",
     "make_sub64p_multistripe_model",
 ]
+
+
+def set_reference_metadata(model, *, instrument, reftype):
+    """
+    Set required metadata for a synthetic JWST reference file in place.
+
+    Parameters
+    ----------
+    model : ~stdatamodels.jwst.datamodels.ReferenceFileModel
+        Reference model being constructed for a test.
+    instrument : str
+        JWST instrument name or "ANY" for an instrument-independent fixture.
+    reftype : str
+        Reference file type, such as "GAIN" or "APCORR".
+    """
+    model.meta.instrument.name = instrument
+    model.meta.reftype = reftype
+    model.meta.description = f"Synthetic {reftype} reference for testing"
+    model.meta.author = "JWST tests"
+    model.meta.pedigree = "DUMMY"
+    model.meta.useafter = "2000-01-01T00:00:00"
 
 
 def make_rawramp(
